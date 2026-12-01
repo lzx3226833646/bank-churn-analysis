@@ -5,9 +5,9 @@ BASE_DIR=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 db_path=os.path.join(BASE_DIR,'my_first_bank.db')
 conn = sqlite3.connect(db_path)
 
-# 查询1（修正版）：年龄大于40岁的女性客户有多少人？
+# 查询1：统计年龄大于 40 岁的女性客户。
 query1 = """
-SELECT COUNT(*) as 女性中年客户数 
+SELECT COUNT(*) AS "年龄大于 40 岁的女性客户数"
 FROM bank_churn 
 WHERE CAST(REPLACE(Age, '%', '') AS INTEGER) > 40 
   AND Gender = 'Female'
@@ -25,9 +25,9 @@ GROUP BY Geography
 result2=pd.read_sql_query(query2, conn)
 print("查询2结果:",result2)
 
-# 查询3（重写）：筛选出高余额（Balance>100000）且产品使用少（NumOfProducts<=2）的“高价值沉睡潜力客户”
+# 查询3：统计余额大于 100,000 且产品数不超过 2 个的客户。
 query3 = """
-SELECT COUNT(*) as 高价值沉睡潜力客户数
+SELECT COUNT(*) AS "余额大于 100,000 且产品数不超过 2 个的客户数"
 FROM bank_churn
 WHERE Balance > 100000
   AND NumOfProducts <= 2
