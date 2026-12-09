@@ -56,6 +56,10 @@
 | [scripts/query_bank.py](scripts/query_bank.py) | 运行原有的三项查询 |
 | [requirements.txt](requirements.txt) | pandas、Matplotlib 和 JupyterLab 依赖 |
 
+## 学习进度
+
+**2026-12-09｜年龄分组前的数据检查。** 按示例运行 `analysis["Age"].describe()` 和 `analysis["Age"].isna().sum()`。在 10,000 位客户中，年龄缺失 0 条，最小 18 岁，最大 92 岁，中位数 37 岁。第 25 和第 75 百分位分别为 32 岁和 44 岁，可作为选择年龄段时的参考。
+
 ## 下一步
 
 下一步定义年龄段及其区间边界，再按年龄段统计样本人数、流失人数和流失率。
